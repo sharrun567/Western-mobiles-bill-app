@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Total - Western Mobiles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Western Mobiles</h2>
+<h3>Daily Income Report</h3>
+
+<p><b>Date:</b> {{ date }}</p>
+<p style="font-size: 20px;">
+    <b>Total Income:</b> ₹{{ total }}
+</p>
+
+<br>
+<a href="/">← Back to Billing</a>
+
+</body>
+</html>

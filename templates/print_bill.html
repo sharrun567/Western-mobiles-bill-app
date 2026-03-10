@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Western Mobiles - Bill</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        .bill-box {
+            width: 800px;
+            margin: auto;
+            border: 2px solid black;
+            padding: 15px;
+        }
+
+        .header {
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 5px;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 2px;
+            font-size: 14px;
+        }
+
+        .top-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        hr {
+            border: 1px solid black;
+        }
+
+        .customer-info {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .thank {
+            text-align: center;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        @media print {
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bill-box">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Western Mobiles</h1>
+        <p>All Mobile Sales & Services | Mobile Accessories</p>
+        <p>Address: Your Shop Address Here</p>
+        <p><b>GST No:</b> 33ABCDE1234F1Z5</p>
+    </div>
+
+    <div class="top-info">
+        <div>
+            <b>Cash Memo</b>
+        </div>
+        <div>
+            <b>Mob:</b> 9090000000, 9732000000
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- CUSTOMER INFO -->
+    <div class="customer-info">
+        <p><b>Customer Name:</b> {{ bill[1] }}</p>
+        <p><b>Customer Mobile:</b> {{ bill[2] }}</p>
+        <p><b>Date:</b> {{ bill[5] }}</p>
+    </div>
+
+    <!-- BILL TABLE -->
+    <table>
+        <tr>
+            <th>S.No</th>
+            <th>Mobile Model / Service</th>
+            <th>Amount (₹)</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>{{ bill[3] }}</td>
+            <td>{{ bill[4] }}</td>
+        </tr>
+    </table>
+
+    <!-- TOTAL -->
+    <div class="total">
+        Total Amount: ₹ {{ bill[4] }}
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div>
+            <p><b>Terms & Conditions:</b></p>
+            <p>* Goods once sold will not be taken back</p>
+            <p>* Warranty as per company policy</p>
+        </div>
+        <div>
+            <p>Authorized Signature</p>
+            <p><b>Western Mobiles</b></p>
+        </div>
+    </div>
+
+    <div class="thank">
+        Thank You! Visit Again 🙂
+    </div>
+
+</div>
+
+<br>
+<center>
+    <button onclick="window.print()">Print Bill</button>
+</center>
+
+</body>
+</html>

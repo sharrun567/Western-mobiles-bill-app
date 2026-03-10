@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Western Mobiles Billing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Western Mobiles - Billing</h2>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color: green; font-weight: bold;">
+        {{ message }}
+      </p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="form-container">
+    <form  method="POST" action="/add_bill">
+        <input type="text" name="customer" placeholder="Customer Name" required>
+
+    <input type="text" name="phone" placeholder="Phone Number" required>
+
+    <!-- NEW MOBILE MODEL FIELD -->
+    <input type="text" name="service" placeholder="Mobile Model  (e.g. Redmi Note 12 )" required>
+     <select name="service" required>
+        <option value="">Select Service</option>
+        <option value="Screen Replacement">Screen Replacement</option>
+        <option value="Battery Replacement">Battery Replacement</option>
+        <option value="Charging Issue">Charging Issue</option>
+        <option value="Software Update">Software Update</option>
+    </select>
+
+    <input type="number" name="amount" placeholder="Amount (₹)" required>
+
+    <button type="submit">Generate Bill</button>
+
+    </form>
+</div>
+
+ 
+
+
+<br>
+
+<a href="/bills">
+    <button type="button">View All Bills</button>
+</a>
+
+<br><br>
+
+<a href="/search">
+    <button type="button">Search Bill</button>
+</a>
+
+<br><br>
+
+<a href="/daily_total">
+    <button type="button">View Today’s Total</button>
+</a>
+
+</body>
+</html>

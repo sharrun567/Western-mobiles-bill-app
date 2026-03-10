@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Bill - Western Mobiles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Search Bill by Phone</h2>
+
+<form method="POST">
+    <input type="text" name="phone" placeholder="Enter phone number" required>
+    <button type="submit">Search</button>
+</form>
+
+{% if bills %}
+    <h3>Results for {{ phone }}</h3>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Service</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for bill in bills %}
+        <tr>
+            <td>{{ bill[0] }}</td>
+            <td>{{ bill[1] }}</td>
+            <td>{{ bill[2] }}</td>
+            <td>{{ bill[3] }}</td>
+            <td>{{ bill[4] }}</td>
+            <td>{{ bill[5] }}</td>
+            <td>
+                <a href="/print/{{ bill[0] }}">Print</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+{% elif phone %}
+    <p style="color:red;">No bills found for this phone number.</p>
+{% endif %}
+
+<br>
+<a href="/">← Back to Billing</a>
+
+</body>
+</html>
